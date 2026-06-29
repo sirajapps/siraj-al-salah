@@ -3,52 +3,661 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siraj Al Salah</title>
-  <meta name="description" content="Official website for Siraj Al Salah, an Islamic mobile app for prayer times, Quran, Qibla, Hijri calendar, and daily worship tools.">
+  <title>Siraj Al Salah — Islamic Mobile App</title>
+  <meta name="description" content="Official website for Siraj Al Salah, an Islamic mobile app for prayer times, Quran, Qibla direction, Hijri calendar, and daily worship tools.">
+  <meta name="theme-color" content="#064E45">
   <style>
-    :root{--bg:#063f3d;--card:#ffffff;--text:#142321;--muted:#5d6b69;--accent:#0f8f7f;--gold:#d8ad4f;}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#043331,#0b5a54);color:var(--text);line-height:1.6}
-    .wrap{max-width:900px;margin:0 auto;padding:40px 18px}
-    .hero{background:rgba(255,255,255,.96);border-radius:24px;padding:36px;box-shadow:0 12px 35px rgba(0,0,0,.18);border-top:6px solid var(--gold)}
-    h1{margin:0 0 10px;font-size:38px;color:#073f3b}
-    .tagline{font-size:18px;color:var(--muted);margin:0 0 26px}
-    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}
-    .feature{background:#f3faf8;border:1px solid #dcefeb;border-radius:16px;padding:16px}
-    .feature strong{display:block;color:var(--accent);margin-bottom:6px}
-    .section{background:rgba(255,255,255,.96);border-radius:20px;margin-top:20px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-    h2{margin-top:0;color:#073f3b}
-    a{color:#087c72;text-decoration:none;font-weight:bold}
-    a:hover{text-decoration:underline}
-    footer{text-align:center;color:#d9f1ed;margin-top:28px;font-size:14px}
+    :root {
+      --green-dark: #042b27;
+      --green: #07584f;
+      --green-soft: #0d7d6b;
+      --gold: #d9aa4f;
+      --gold-light: #f6d98b;
+      --cream: #fff8e8;
+      --text: #12322e;
+      --muted: #617873;
+      --line: #e1ece7;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(6, 54, 48, .16);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #f7faf8;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      min-height: 88vh;
+      color: white;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(246,217,139,.28), transparent 28%),
+        radial-gradient(circle at 12% 18%, rgba(20,160,130,.26), transparent 32%),
+        linear-gradient(135deg, #031f1c 0%, #07584f 50%, #043631 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.95), transparent 92%);
+    }
+
+    .nav {
+      width: min(1120px, 92%);
+      margin: auto;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: 20px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #0b806c, #f3cf75);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      flex: 0 0 auto;
+    }
+
+    .logo svg { width: 28px; height: 28px; fill: white; }
+
+    .navlinks {
+      display: flex;
+      gap: 18px;
+      color: rgba(255,255,255,.86);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .navlinks a:hover { color: white; }
+
+    .hero-inner {
+      width: min(1120px, 92%);
+      margin: auto;
+      padding: 72px 0 96px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.88);
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -2.4px;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2.3vw, 23px);
+      color: rgba(255,255,255,.82);
+      max-width: 650px;
+      margin: 0 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #17342f;
+    }
+
+    .btn.secondary {
+      border-color: rgba(255,255,255,.20);
+      color: white;
+      background: rgba(255,255,255,.07);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .preview-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 42px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      max-width: 430px;
+      margin-inline: auto;
+    }
+
+    .phone {
+      border-radius: 32px;
+      background: #f8fbf8;
+      overflow: hidden;
+      min-height: 560px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+      color: #143631;
+    }
+
+    .app-top {
+      padding: 28px 24px 20px;
+      background: linear-gradient(135deg, #0b6458, #0d8b73);
+      color: white;
+    }
+
+    .app-top small { opacity: .78; }
+
+    .next {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .next strong { font-size: 28px; }
+
+    .app-body { padding: 22px; }
+
+    .prayer {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #e7efeb;
+      font-weight: 700;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .mini {
+      background: #eef7f3;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 92px;
+    }
+
+    .mini b {
+      display: block;
+      color: #0b6659;
+    }
+
+    .section {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 84px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.12;
+      margin: 0 0 14px;
+      letter-spacing: -1.2px;
+      color: var(--text);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(12,53,47,.06);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #eef7f3;
+      color: #0b6659;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-box {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(216,169,75,.18), transparent 24%),
+        linear-gradient(135deg, #ffffff, #f2f8f5);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+      box-shadow: 0 18px 45px rgba(12,53,47,.07);
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 14px 0;
+      color: #294943;
+    }
+
+    .check span {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0b6659;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .contact {
+      background:
+        radial-gradient(circle at 88% 20%, rgba(216,169,75,.18), transparent 28%),
+        linear-gradient(135deg, #f7faf8, #edf7f3);
+    }
+
+    .contact-box {
+      width: min(820px, 100%);
+      margin: 0 auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 36px;
+      box-shadow: 0 18px 45px rgba(12,53,47,.08);
+    }
+
+    .form-row {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 800;
+      color: #17342f;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d6e5df;
+      border-radius: 18px;
+      padding: 15px 16px;
+      font: inherit;
+      color: var(--text);
+      background: #fbfdfc;
+      outline: none;
+      transition: .2s ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #0d7d6b;
+      box-shadow: 0 0 0 4px rgba(13,125,107,.10);
+      background: white;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 12px 0 0;
+    }
+
+    .link-section {
+      background: #082f2b;
+      color: white;
+    }
+
+    .link-section .section {
+      padding: 76px 0;
+      text-align: center;
+    }
+
+    .link-section h2 {
+      color: white;
+    }
+
+    .link-box {
+      width: min(760px, 100%);
+      margin: 26px auto 0;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .link-box a {
+      color: #ffe3a0;
+      word-break: break-word;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .rtl {
+      direction: rtl;
+      text-align: right;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    footer {
+      padding: 34px 0;
+      background: #041d1a;
+      color: rgba(255,255,255,.72);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+      }
+
+      .preview-card { max-width: 360px; }
+
+      .cards { grid-template-columns: 1fr 1fr; }
+
+      .about-box { grid-template-columns: 1fr; }
+
+      .nav {
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+      .phone { min-height: 520px; }
+      .about-box, .contact-box { padding: 28px; }
+      h1 { letter-spacing: -1.4px; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <h1>Siraj Al Salah</h1>
-      <p class="tagline">Prayer times, Quran, Qibla, Hijri calendar, and daily Islamic tools.</p>
-      <p>Siraj Al Salah is an Islamic mobile app designed to help Muslims with daily worship in a simple, calm, and privacy-friendly experience.</p>
-      <div class="features">
-        <div class="feature"><strong>Prayer Times</strong>Daily prayer times with useful settings.</div>
-        <div class="feature"><strong>Qibla</strong>Qibla direction support for daily prayer.</div>
-        <div class="feature"><strong>Quran</strong>Quran reading and audio features.</div>
-        <div class="feature"><strong>Hijri Calendar</strong>Hijri date and Islamic events.</div>
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 6c3 10 10 16 19 19-9 3-16 9-19 19-3-10-10-16-19-19 9-3 16-9 19-19Z"/>
+            <path d="M18 46c9 2 19 2 28 0-6 8-22 8-28 0Z" opacity=".86"/>
+          </svg>
+        </div>
+        <span>Siraj Al Salah</span>
+      </div>
+
+      <div class="navlinks">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#privacy-link">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div>
+        <div class="badge">Official website • Islamic mobile app</div>
+        <h1>Siraj Al Salah</h1>
+        <p class="lead">A calm and practical Islamic app for prayer times, Quran, Qibla direction, Hijri calendar, and daily worship tools.</p>
+        <div class="actions">
+          <a class="btn primary" href="#features">Explore Features</a>
+          <a class="btn secondary" href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="preview-card" aria-label="App preview">
+        <div class="phone">
+          <div class="app-top">
+            <small>Today</small>
+            <h3 style="margin:6px 0 0;font-size:26px">Prayer Times</h3>
+            <div class="next">
+              <div>
+                <small>Next prayer</small>
+                <strong>Asr</strong>
+              </div>
+              <div style="font-size:22px;font-weight:800">15:42</div>
+            </div>
+          </div>
+
+          <div class="app-body">
+            <div class="prayer"><span>Fajr</span><span>04:12</span></div>
+            <div class="prayer"><span>Dhuhr</span><span>13:08</span></div>
+            <div class="prayer"><span>Asr</span><span>15:42</span></div>
+            <div class="prayer"><span>Maghrib</span><span>21:02</span></div>
+            <div class="prayer"><span>Isha</span><span>22:41</span></div>
+
+            <div class="mini-grid">
+              <div class="mini"><b>Quran</b><span>Reading & audio</span></div>
+              <div class="mini"><b>Qibla</b><span>Direction guide</span></div>
+              <div class="mini"><b>Calendar</b><span>Hijri dates</span></div>
+              <div class="mini"><b>Settings</b><span>Simple controls</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features" class="section">
+      <div class="section-title">
+        <h2>Daily worship tools in one place</h2>
+        <p>Siraj Al Salah is designed to be simple, clear, and useful for Muslims in everyday life.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🕌</div>
+          <h3>Prayer Times</h3>
+          <p>Daily prayer time display with helpful settings and a clear next-prayer view.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">📖</div>
+          <h3>Quran</h3>
+          <p>Quran reading and audio features for a comfortable worship experience.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🧭</div>
+          <h3>Qibla</h3>
+          <p>Qibla direction support to help users find the direction of prayer.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🌙</div>
+          <h3>Hijri Calendar</h3>
+          <p>Hijri date tools and Islamic calendar information in a simple layout.</p>
+        </article>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Support</h2>
-      <p>For support, questions, or app-related requests, contact us at:</p>
-      <p><a href="mailto:siraj.salah.app@gmail.com">siraj.salah.app@gmail.com</a></p>
+    <section id="about" class="section">
+      <div class="about-box">
+        <div>
+          <h2>About Siraj Al Salah</h2>
+          <p>Siraj Al Salah is an Islamic mobile application focused on prayer, Quran, Qibla, Hijri calendar, and useful daily worship tools.</p>
+          <p>The app is built with a clean interface and practical features for everyday use.</p>
+        </div>
+
+        <div>
+          <div class="check"><span>✓</span><div>Simple and calm Islamic design.</div></div>
+          <div class="check"><span>✓</span><div>Prayer times, Quran, Qibla, and Hijri calendar tools.</div></div>
+          <div class="check"><span>✓</span><div>Designed for a comfortable daily worship experience.</div></div>
+          <div class="check"><span>✓</span><div>Contact form available for app-related questions.</div></div>
+        </div>
+      </div>
     </section>
 
-    <section class="section">
-      <h2>Privacy Policy</h2>
-      <p>You can publish your privacy policy on this same GitHub Pages site and link it here.</p>
-      <p><a href="privacy.html">Privacy Policy</a></p>
+    <section class="section rtl" lang="ar" aria-label="Arabic summary">
+      <div class="section-title">
+        <h2>Siraj Al Salah</h2>
+        <p>تطبيق إسلامي يساعد المستخدم في أوقات الصلاة، قراءة القرآن، اتجاه القبلة، التقويم الهجري، وأدوات العبادة اليومية.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="section">
+        <div class="section-title">
+          <h2>Contact Us</h2>
+          <p>Send a support message. Your email and message will open in your email app for sending.</p>
+        </div>
+
+        <div class="contact-box">
+          <form id="contactForm">
+            <div class="form-row">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="senderEmail" type="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button class="btn primary" type="submit">Send Message</button>
+            <p class="form-note">The support email is not displayed on this page.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-link" class="link-section">
+      <div class="section">
+        <h2>Privacy Policy</h2>
+        <div class="link-box">
+          <a href="https://sirajapps.github.io/siraj-salah-privacy/" target="_blank" rel="noopener">https://sirajapps.github.io/siraj-salah-privacy/</a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>© 2026 Siraj Al Salah. All rights reserved.</footer>
+
+  <footer>
+    © 2026 Siraj Al Salah. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const senderEmail = document.getElementById("senderEmail").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!senderEmail || !message) {
+        alert("Please enter your email and message.");
+        return;
+      }
+
+      const user = ["siraj", "salah", "app"].join(".");
+      const domain = ["gmail", "com"].join(".");
+      const target = user + "@" + domain;
+
+      const subject = encodeURIComponent("Support request - Siraj Al Salah");
+      const body = encodeURIComponent(
+        "Sender email: " + senderEmail + "\n\n" +
+        "Message:\n" + message
+      );
+
+      window.location.href = "mailto:" + target + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
 </body>
 </html>
